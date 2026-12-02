@@ -364,7 +364,7 @@ function renderChecklist() {
     heading,
     el('p', { class: 'summary', text: summary }),
     el('ul', { class: 'cans' }, ...rows),
-    tasks.length ? el('h3', { text: 'Your project this week' }) : null,
+    tasks.length ? el('h3', { text: 'Your project tasks this week' }) : null,
     tasks.length ? el('fieldset', { class: 'options tasks' }, el('legend', { class: 'visually-hidden', text: 'Project tasks' }), ...tasks) : null,
     el('h3', { text: 'The methods of this studio' }),
     el('p', { class: 'actions' }, print),

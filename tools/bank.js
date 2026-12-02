@@ -39,7 +39,7 @@ export function bankMarkdown(week) {
     for (const group of week.systems.groups) for (const row of group.rows) out.push(`| ${row.map(plain).join(' | ')} |`);
     out.push('');
   }
-  if (week.tasks) out.push('## Your project this week', '', ...week.tasks.map((task) => `- ${plain(task)}`), '');
+  if (week.tasks) out.push('## Your project tasks this week', '', ...week.tasks.map((task) => `- ${plain(task)}`), '');
   week.steps.forEach((step, index) => {
     out.push(
       `## ${index + 1}. ${plain(step.title)}`, '',

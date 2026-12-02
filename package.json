@@ -1,0 +1,12 @@
+{
+  "name": "studio-check",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A short check after each SOLA4012 studio: one question per skill, with the working when it is needed",
+  "scripts": {
+    "test": "node --test tests/",
+    "bank": "node tools/bank.js",
+    "start": "npx --yes serve -l 4174 ."
+  }
+}

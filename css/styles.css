@@ -1,0 +1,302 @@
+/* Studio check
+   The same typeface and ink as PV Design Studio, so the two read as one kit.
+   One column, set for a phone first. Colour carries meaning only:
+   green is right, red is wrong, amber is still to revisit. */
+
+:root {
+  color-scheme: light;
+  --paper: #ffffff;
+  --ink: #0f2540;
+  --rule: #d5dde6;
+  --field: #5d6f85;
+  --ok: #1a7443;
+  --fail: #c0182b;
+  --warn: #8f5600;
+  --warn-mark: #d9860b;
+  --focus: #1565d8;
+  --hover: #eef3f9;
+  --gutter: clamp(1rem, 5vw, 2.5rem);
+  --measure: 36rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  accent-color: var(--ink);
+  font-family: "STIX Two Text", Cambria, "Times New Roman", Georgia, serif;
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+h1, h2, h3 { font-weight: 600; line-height: 1.2; margin: 0; text-wrap: balance; }
+p { margin: 0.75rem 0 0; text-wrap: pretty; }
+a { color: inherit; text-underline-offset: 0.18em; }
+sub { font-size: 0.72em; line-height: 0; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+h2:focus, h3:focus, .feedback:focus { outline: none; }
+[hidden] { display: none !important; }
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute; clip-path: inset(50%); overflow: hidden;
+  width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; white-space: nowrap;
+}
+
+.icon {
+  width: 1em; height: 1em; vertical-align: -0.14em;
+  fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round;
+}
+
+.masthead, main {
+  max-width: calc(var(--measure) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+}
+.masthead { padding-top: clamp(1.25rem, 5vw, 3rem); }
+main { padding-bottom: 5rem; }
+
+/* A coloured word that opens a sentence, in running text. */
+.lead { font-weight: 600; }
+.lead::after { content: ":"; }
+
+/* ---------- a studio's page ---------- */
+
+.home-link { margin: 0; }
+.home-link a { text-decoration: none; }
+.home-link a:hover { text-decoration: underline; }
+.home-link + h1 { font-size: 1.9rem; letter-spacing: -0.01em; margin-top: 0.15rem; }
+
+/* The string: one module per step, wired in series. A module fills when its step is ticked. */
+.string { display: flex; align-items: center; gap: 1rem; margin-top: 1.25rem; }
+.string ol {
+  --gap: clamp(3px, 1.4vw, 8px);
+  flex: 1; display: flex; gap: var(--gap);
+  /* No wider than its modules, so the wire ends at the last one. */
+  max-width: calc(var(--count) * 2.25rem + (var(--count) - 1) * var(--gap));
+  list-style: none; margin: 0; padding: 0;
+  background: linear-gradient(var(--ink), var(--ink)) center / 100% 1.5px no-repeat;
+}
+.string li { flex: 1; max-width: 2.25rem; }
+.cell {
+  display: grid; place-items: center;
+  height: 2.75rem;
+  border: 1.5px solid var(--field);
+  border-radius: 2px;
+  background: var(--paper);
+  color: var(--paper);
+  font-size: 0.95rem;
+}
+.cell[data-state="ticked"] { background: var(--ink); border-color: var(--ink); }
+.cell[data-state="revisit"] { border-color: var(--warn-mark); box-shadow: inset 0 -0.5rem 0 var(--warn-mark); }
+.cell { position: relative; }
+.cell[aria-current="step"] { border-color: var(--ink); border-width: 3px; }
+.cell[aria-current="step"]::after { content: ""; position: absolute; inset: auto -3px -9px; height: 3px; background: var(--ink); }
+.cell[data-state="revisit"][aria-current="step"] { border-color: var(--warn-mark); }
+a.cell:hover { background: var(--hover); }
+a.cell[data-state="ticked"]:hover { background: var(--ink); }
+.to-checklist { flex: none; min-height: 2.75rem; display: inline-flex; align-items: center; }
+.to-checklist[aria-current="page"] { font-weight: 600; text-decoration: none; }
+
+/* ---------- a step ---------- */
+
+.step, .checklist { padding-top: 2rem; }
+h2 { font-size: 1.6rem; }
+h2 .num { display: inline-block; min-width: 1.5ch; margin-right: 0.35ch; font-variant-numeric: tabular-nums; }
+h3 { font-size: 1.3rem; margin-top: 2.25rem; padding-top: 1.1rem; border-top: 1px solid var(--rule); }
+
+.project .lead { color: var(--warn); }
+.carried .lead, .source .lead { color: var(--ink); }
+
+.question { margin-top: 1.5rem; }
+.question > :first-child { margin-top: 0; }
+.ask { font-size: 1.2rem; line-height: 1.4; }
+
+fieldset { border: 0; margin: 1rem 0 0; padding: 0; min-width: 0; }
+legend { padding: 0; font-weight: 600; }
+
+.option {
+  display: grid; grid-template-columns: 1.6rem 1fr; align-items: start;
+  border-top: 1px solid var(--rule);
+}
+.option:last-child { border-bottom: 1px solid var(--rule); }
+legend:not(.visually-hidden) + .option { margin-top: 0.5rem; }
+.option input { width: 1.2rem; height: 1.2rem; margin: 0.95rem 0 0; }
+.option label { padding: 0.7rem 0; min-height: 3rem; cursor: pointer; }
+.option:has(input:disabled) label { cursor: default; }
+.option:has(input:enabled):hover { background: var(--hover); }
+.option[data-state="right"] label { color: var(--ok); }
+.option[data-state="wrong"] label { color: var(--fail); }
+.option[data-state="right"] label::after { content: " ✓"; font-weight: 600; }
+.option[data-state="wrong"] label::after { content: " ✗"; font-weight: 600; }
+
+.field { margin-top: 1rem; display: flex; flex-direction: column; align-items: flex-start; gap: 0.3rem; }
+.field label { font-weight: 600; }
+.entry { display: inline-flex; align-items: baseline; gap: 0.5rem; }
+input[type="text"], select {
+  font: inherit; font-size: max(1rem, 1em); color: var(--ink); background: var(--paper);
+  border: 1.5px solid var(--field); border-radius: 3px;
+  min-height: 3rem; padding: 0.4rem 0.7rem;
+}
+input[type="text"] { width: 9rem; font-variant-numeric: tabular-nums; }
+select { max-width: 100%; }
+input:disabled, select:disabled { opacity: 1; color: var(--ink); -webkit-text-fill-color: var(--ink); }
+[data-state="right"]:is(input, select) { border-color: var(--ok); color: var(--ok); -webkit-text-fill-color: var(--ok); }
+[data-state="wrong"]:is(input, select) { border-color: var(--fail); color: var(--fail); -webkit-text-fill-color: var(--fail); }
+
+.sort { list-style: none; margin: 1rem 0 0; padding: 0; }
+.sort li { display: flex; flex-direction: column; gap: 0.4rem; padding: 0.8rem 0; border-top: 1px solid var(--rule); }
+.sort li:last-child { border-bottom: 1px solid var(--rule); }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; margin-top: 1.5rem; }
+button {
+  font: inherit; cursor: pointer; border-radius: 3px;
+  min-height: 3rem; padding: 0.45rem 1.4rem;
+}
+.primary { background: var(--ink); color: var(--paper); border: 1.5px solid var(--ink); font-weight: 600; }
+.primary:hover { background: #1b3a61; }
+.quiet { background: none; color: var(--ink); border: 0; padding-inline: 0; text-decoration: underline; text-underline-offset: 0.18em; }
+.status { min-height: 1.5em; color: var(--fail); }
+.status:empty { display: none; }
+
+.feedback { margin-top: 1.5rem; }
+.feedback, h3 { scroll-margin-top: 1rem; }
+.right { color: var(--ok); }
+.wrong { color: var(--fail); }
+.warn { color: var(--warn); }
+
+.working { margin: 0.75rem 0 0; padding-left: 1.6rem; }
+.working li { padding: 0.35rem 0 0.35rem 0.2rem; }
+
+/* ---------- system data ---------- */
+
+.data { margin-bottom: 1rem; }
+.data summary { cursor: pointer; min-height: 2.75rem; display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: underline; text-underline-offset: 0.18em; }
+.data summary::-webkit-details-marker { display: none; }
+.data summary::before { content: "+"; display: inline-block; width: 1ch; text-align: center; font-weight: 600; }
+.data[open] summary::before { content: "−"; }
+table { width: 100%; border-collapse: collapse; border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); font-size: 1rem; }
+th, td { text-align: left; vertical-align: top; padding: 0.3rem 0; font-weight: 400; }
+td { padding-left: 1rem; font-variant-numeric: tabular-nums; }
+tr.group th { font-style: italic; padding-top: 0.7rem; }
+tr.group:first-child th { padding-top: 0.4rem; }
+
+/* ---------- the checklist ---------- */
+
+.summary { font-size: 1.2rem; }
+.cans { list-style: none; margin: 1.25rem 0 0; padding: 0; }
+.cans li { display: grid; grid-template-columns: 2rem 1fr; padding: 0.75rem 0; border-top: 1px solid var(--rule); }
+.cans li:last-child { border-bottom: 1px solid var(--rule); }
+.mark {
+  width: 1.25rem; height: 1.25rem; margin-top: 0.2rem;
+  display: grid; place-items: center;
+  border: 1.5px solid var(--field); border-radius: 2px;
+  color: var(--paper); font-size: 0.85rem;
+}
+.mark[data-state="ticked"] { background: var(--ink); border-color: var(--ink); }
+.mark[data-state="revisit"] { border-color: var(--warn-mark); box-shadow: inset 0 -0.3rem 0 var(--warn-mark); }
+.cans a { white-space: nowrap; }
+
+/* ---------- the front page ---------- */
+
+.home h1 { font-size: clamp(2.2rem, 9vw, 3rem); letter-spacing: -0.015em; }
+.lede { font-size: 1.25rem; margin-top: 1rem; }
+.studios { list-style: none; margin: 2.5rem 0 0; padding: 0; }
+.studios li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1.5rem; padding: 1rem 0; border-top: 1px solid var(--rule); }
+.studios li:last-child { border-bottom: 1px solid var(--rule); }
+.studios a { flex: 1 1 16rem; text-decoration: none; display: grid; grid-template-columns: 5.2rem 1fr; }
+.studios a:hover .topic { text-decoration: underline; }
+.studios .name { font-weight: 600; }
+
+@media print {
+  .string, .actions { display: none; }
+}
+
+/* ---------- the method, and the checklist's extras ---------- */
+
+h4 { font-size: 1.125rem; font-weight: 600; line-height: 1.3; margin: 1.5rem 0 0; }
+.pairs { margin: 0.75rem 0 0; padding-left: 1.2rem; }
+.pairs li { padding: 0.2rem 0; }
+.again { white-space: nowrap; }
+.question .feedback { margin-top: 1rem; }
+.tasks { margin-top: 0.5rem; }
+.methods .working { margin-top: 0.4rem; }
+.methods .working li { padding-block: 0.2rem; }
+
+@media print {
+  .home-link, .cans a, .tasks, .tasks + h3, h3:has(+ .tasks) { display: none; }
+  body { font-size: 11pt; }
+  main { padding-bottom: 0; }
+  h4 { break-after: avoid; }
+  .working { break-inside: avoid; }
+}
+
+/* ---------- hierarchy ----------
+   Four levels of type: the step (h2), its two parts (h3), the sentence to act on or keep
+   (.ask, .takeaway), and running text. A heavy rule opens each part; hairlines divide lines within one. */
+
+h2 { font-size: clamp(1.7rem, 6vw, 2.1rem); letter-spacing: -0.01em; }
+h2 .num { color: var(--field); font-weight: 400; }
+
+h3 {
+  font-size: 1.35rem;
+  margin-top: 2.75rem; padding-top: 0.9rem;
+  border-top: 2px solid var(--ink);
+}
+.step h2 + h3 { margin-top: 1.5rem; }
+
+.ask { font-size: 1.2rem; line-height: 1.4; margin-top: 1rem; }
+
+.working {
+  list-style: none; counter-reset: line;
+  margin: 1rem 0 0; padding: 0;
+  border-top: 1px solid var(--rule);
+}
+.working li {
+  counter-increment: line;
+  position: relative;
+  padding: 0.6rem 0 0.6rem 2rem;
+  border-bottom: 1px solid var(--rule);
+}
+.working li::before {
+  content: counter(line);
+  position: absolute; left: 0.1rem;
+  font-weight: 600; color: var(--field); font-variant-numeric: tabular-nums;
+}
+
+.takeaway { font-size: 1.2rem; line-height: 1.4; font-weight: 600; margin-top: 1.25rem; }
+
+.where { margin-top: 1.25rem; font-size: 1rem; }
+.where p { margin-top: 0.3rem; }
+
+.question { margin-top: 0; }
+.feedback { font-size: 1.2rem; line-height: 1.4; }
+
+.checklist h3 { margin-top: 3rem; }
+.checklist .cans, .checklist .tasks { margin-top: 1rem; }
+.methods h4 { margin-top: 1.75rem; }
+.methods .working { margin-top: 0.5rem; }
+.methods .working li { padding-block: 0.4rem; }
+
+/* ---------- quieter lists ----------
+   Rules are kept for the two parts of a step and the sections of the checklist.
+   Lines inside a list are set apart by space alone. */
+
+.step h3 + *, .checklist h3 + * { margin-top: 1rem; }
+
+.working { border-top: 0; margin-top: 0.75rem; }
+.working li { border-bottom: 0; padding: 0.3rem 0 0.3rem 1.75rem; }
+
+.option, .option:last-child, .sort li, .sort li:last-child { border: 0; }
+.option label { padding: 0.55rem 0; min-height: 2.75rem; }
+.option input { margin-top: 0.8rem; }
+
+.cans li, .cans li:last-child { border: 0; padding: 0.45rem 0; }
+
+.methods h4 { margin-top: 1.5rem; }
+.methods .working { margin-top: 0.25rem; }
+.methods .working li { padding: 0.15rem 0; }
+.methods .working li::before { content: none; }

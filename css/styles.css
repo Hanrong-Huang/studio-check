@@ -66,8 +66,8 @@ main { padding-bottom: 5rem; }
 /* ---------- a studio's page ---------- */
 
 .home-link { margin: 0; }
-.home-link a { text-decoration: none; }
-.home-link a:hover { text-decoration: underline; }
+.home-link a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: underline; }
+.home-link a:hover { background: var(--hover); }
 .home-link + h1 { font-size: 1.9rem; letter-spacing: -0.01em; margin-top: 0.15rem; }
 
 /* The string: one module per step, wired in series. A module fills when its step is ticked. */

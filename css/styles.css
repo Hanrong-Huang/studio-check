@@ -277,6 +277,8 @@ h3 {
 
 .checklist h3 { margin-top: 3rem; }
 .checklist .cans, .checklist .tasks { margin-top: 1rem; }
+.checklist .cans-lead { margin: 1.75rem 0 0; font-weight: 600; }
+.checklist .cans-lead + .cans { margin-top: 0.35rem; }
 .methods h4 { margin-top: 1.75rem; }
 .methods .working { margin-top: 0.5rem; }
 .methods .working li { padding-block: 0.4rem; }

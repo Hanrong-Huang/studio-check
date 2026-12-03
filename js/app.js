@@ -332,7 +332,7 @@ function renderChecklist() {
     const words = { ticked: null, revisit: 'Go through it again', todo: 'Open' }[status];
     const link = words ? el('a', { href: `#${index + 1}`, text: words }) : null;
     const spoken = el('span', { class: 'visually-hidden', text: status === 'ticked' ? 'Ticked: ' : status === 'revisit' ? 'To revisit: ' : 'Not done: ' });
-    return el('li', { 'data-state': status }, box, el('span', { class: 'can' }, spoken, el('span', { html: step.can }), link ? ' ' : null, link));
+    return el('li', { 'data-state': status }, box, el('span', { class: 'can' }, spoken, el('span', { html: step.can.replace(/^I can /, '') }), link ? ' ' : null, link));
   });
 
   const tasks = (week.tasks || []).map((task, index) => {
@@ -363,6 +363,7 @@ function renderChecklist() {
   const section = el('section', { class: 'checklist' },
     heading,
     el('p', { class: 'summary', text: summary }),
+    el('p', { class: 'cans-lead', text: 'I can:' }),
     el('ul', { class: 'cans' }, ...rows),
     tasks.length ? el('h3', { text: 'Your project tasks this week' }) : null,
     tasks.length ? el('fieldset', { class: 'options tasks' }, el('legend', { class: 'visually-hidden', text: 'Project tasks' }), ...tasks) : null,
